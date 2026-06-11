@@ -1,0 +1,123 @@
+{
+  "name": "Tcl",
+  "scopeName": "source.tcl",
+  "fileTypes": ["tcl"],
+  "patterns": [
+    { "include": "#main" }
+  ],
+  "repository": {
+    "main": {
+      "patterns": [
+        { "include": "#command" }
+      ]
+    },
+
+    "command": {
+      "patterns": [
+        {
+          "match": "(^\\s*#.*)",
+          "name": "comment.line.tcl"
+        },
+        {
+          "match": "(?<=^|{|;)\\s*(proc|oo::class|oo::object|oo::copy|oo::define|oo::objdefine|method|constructor|destructor|superclass|variable|my|next)\\b",
+          "name": "keyword.other.tcloo.tcl"
+        },
+        {
+          "match": "(?<=^|{)\\s*proc\\s+(\\S+)",
+          "captures": {
+            "1": { "name": "entity.name.function.tcl" }
+          }
+        },
+        {
+          "match": "(?<=^|{|;)\\s*oo::class\\s+create\\s+(\\S+)",
+          "captures": {
+            "1": { "name": "entity.name.type.class.tcl" }
+          }
+        },
+        {
+          "match": "(?<=^|{|;)\\s*method\\s+(\\S+)\\s+\\{",
+          "captures": {
+            "1": { "name": "entity.name.function.method.tcl" }
+          }
+        },
+
+        { "include": "#keywords" },
+        { "include": "#numeric" },
+        { "include": "#variable" },
+        { "include": "#quoted" },
+        { "include": "#braced" },
+        { "include": "#embedded" }
+      ]
+    },
+
+    "keywords": {
+      "patterns": [
+        {
+          "match": "\\b(break|catch|continue|while|for|foreach|if|else|elseif|return|switch|throw|try)\\b",
+          "name": "keyword.control.tcl"
+        }
+      ]
+    },
+
+    "variable": {
+      "patterns": [
+        {
+          "match": "(\\$[a-zA-Z0-9_:(){}]+)",
+          "name": "variable.other.tcl"
+        }
+      ]
+    },
+
+    "numeric": {
+      "patterns": [
+        {
+          "match": "\\b(0b[01]+|0x[0-9a-fA-F]+|[0-9]+(?:\\.[0-9]+)?)\\b",
+          "name": "constant.numeric.tcl"
+        }
+      ]
+    },
+
+    "quoted": {
+      "patterns": [
+        {
+          "begin": "\"",
+          "end": "\"",
+          "name": "string.quoted.double.tcl",
+          "patterns": [
+            { "include": "#variable" },
+            { "match": "\\\\.", "name": "constant.character.escape.tcl" }
+          ]
+        }
+      ]
+    },
+
+    "braced": {
+      "patterns": [
+        {
+          "begin": "\\{",
+          "end": "\\}",
+          "name": "meta.brace.tcl",
+          "patterns": [
+            { "include": "#command" },
+            { "include": "#quoted" },
+            { "include": "#variable" },
+            { "include": "#numeric" }
+          ]
+        }
+      ]
+    },
+
+    "embedded": {
+      "patterns": [
+        {
+          "begin": "\\[",
+          "end": "\\]",
+          "name": "meta.subst.tcl",
+          "patterns": [
+            { "include": "#command" }
+          ]
+        }
+      ]
+    }
+  }
+}
