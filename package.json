@@ -2,25 +2,42 @@
   "name": "better-tcl",
   "displayName": "Better Tcl",
   "description": "Improved Tcl syntax highlighting with minimal TclOO support.",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "publisher": "local",
   "engines": {
-    "vscode": "^1.0.0"
+    "vscode": "^1.75.0"
   },
-  "extensionKind": ["ui"],
+  "categories": [
+    "Programming Languages"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
   "contributes": {
     "languages": [
       {
         "id": "tcl",
-        "aliases": ["Tcl", "tcl"],
-        "extensions": [".tcl"]
+        "aliases": [
+          "Tcl",
+          "tcl",
+          "TCL",
+          "Tk",
+          "tk"
+        ],
+        "extensions": [
+          ".tcl",
+          ".tk",
+          ".itcl",
+          ".tm"
+        ],
+        "configuration": "./language-configuration.json"
       }
     ],
     "grammars": [
       {
         "language": "tcl",
         "scopeName": "source.tcl",
-        "path": "./syntaxes/tcl.tmLanguage.json"
+        "path": "./syntaxes/tcl.tmlanguage.json"
       }
     ]
   }
